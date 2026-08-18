@@ -1,0 +1,60 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Smoke tests
+        run: python -m tests.test_smoke
+
+      - name: The specified intent must lint clean
+        run: python -m praxis lint examples/contract.summarize.praxis --no-color
+
+      - name: The unspecified intent must be refused
+        run: |
+          if python -m praxis lint examples/contract.summarize.broken.praxis --no-color; then
+            echo "::error::broken example passed lint — a rule lost its teeth"
+            exit 1
+          fi
+          echo "refused, as expected"
+
+      - name: Stale scaffolding must be detected
+        run: |
+          if python -m praxis lint examples/legacy.scaffolding.praxis --strict --no-color; then
+            echo "::error::legacy scaffolding passed --strict lint"
+            exit 1
+          fi
+          echo "detected, as expected"
+
+      - name: The modernised intent must pass strict lint
+        run: python -m praxis lint examples/repo.maintain.praxis --strict --no-color
+
+      - name: Compile every target
+        run: |
+          for t in claude gpt llama; do
+            python -m praxis compile examples/contract.summarize.praxis -t "$t" --no-color > /dev/null
+            echo "  ok  $t"
+          done
+
+      - name: Compilation must be refused when lint fails
+        run: |
+          if python -m praxis compile examples/contract.summarize.broken.praxis -t claude --no-color; then
+            echo "::error::compiled an intent with errors"
+            exit 1
+          fi
+          echo "refused, as expected"

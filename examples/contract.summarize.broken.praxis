@@ -1,0 +1,35 @@
+// The same intent, written the way people actually write prompts.
+// Run: praxis lint examples/contract.summarize.broken.praxis
+
+intent contract.summarize.broken {
+
+  role: @roles/legal-analyst
+
+  task: "Summarize a commercial contract for an executive, flag every risk, and recommend a negotiation position."
+
+  context {
+    contract : Document("the agreement under review")   budget: 60%
+    playbook : Retrieval("negotiation-rules")           budget: 40%
+  }
+
+  constraints {
+    - "Never state a legal conclusion."
+      because: "Readers act on summaries without counsel review."
+
+    - "Be thorough and use good judgement."
+
+    - "Never state a legal conclusion."
+      because: "Readers act on summaries without counsel review."
+  }
+
+  output: ContractSummary
+
+  policy {
+    uncertainty : declare
+    autonomy    : read-only
+  }
+
+  reasoning: adaptive
+
+  examples: @examples/contract.summarize.broken   min: 5
+}

@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "required": ["summary", "changes", "tests_pass"],
+  "properties": {
+    "summary": { "type": "string" },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "reason"],
+        "properties": {
+          "path": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "tests_pass": { "type": "boolean" }
+  }
+}

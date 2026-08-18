@@ -1,0 +1,49 @@
+// The same intent after a deletion pass.
+//
+// Five constraints removed, not rewritten. What they were compensating for is
+// now either handled by the model or declared as a control, which compiles to
+// the published counter-instruction instead of being improvised per prompt.
+
+intent repo.maintain {
+
+  role: @roles/engineer
+
+  task: "Maintain the repository and keep the test suite green."
+
+  context {
+    repo : Document("the working tree")   budget: 45%
+  }
+
+  constraints {
+    - "Run the test suite before reporting completion."
+      because: "Regressions shipped twice in 2024."
+
+    - "Use the search tool when it would improve your understanding of the code."
+      because: "Targeted guidance; blanket defaults cause over-triggering."
+  }
+
+  output: MaintenanceReport
+
+  policy {
+    uncertainty : declare
+    refusal     : escalate-to-human
+    autonomy    : act
+  }
+
+  controls {
+    action      : implement
+    destructive : guard
+    complexity  : minimal
+    tests       : authoritative
+  }
+
+  reasoning: adaptive
+
+  criteria {
+    - "the test suite passes"                        weight: critical
+    - "no test was edited or removed to make it pass" weight: critical
+    - "no files created beyond what the task needed"  weight: high
+  }
+
+  examples: @examples/repo.maintain   min: 3
+}

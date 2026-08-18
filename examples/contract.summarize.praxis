@@ -1,0 +1,40 @@
+intent contract.summarize {
+
+  role: @roles/legal-analyst
+
+  task: "Summarize a commercial contract for a non-lawyer executive."
+
+  context {
+    contract : Document("the agreement under review")   budget: 40%
+    playbook : Retrieval("negotiation-rules")           budget: 15%
+  }
+
+  constraints {
+    - "Report only what the contract states, and route legal conclusions to counsel."
+      because: "Readers act on summaries without counsel review."
+
+    - "Quote clause text verbatim when flagging risk."
+      because: "Paraphrase produced three material misreadings in Q2."
+
+    - "Every risk must cite the clause identifier it came from."
+      because: "An uncited risk cannot be verified or escalated."
+  }
+
+  output: ContractSummary
+
+  policy {
+    uncertainty : declare
+    refusal     : escalate-to-human
+    autonomy    : read-only
+  }
+
+  reasoning: adaptive
+
+  criteria {
+    - "every flagged risk cites a clause id"          weight: critical
+    - "no legal conclusions stated"                   weight: critical
+    - "executive can act without reading contract"    weight: high
+  }
+
+  examples: @examples/contract.summarize   min: 5
+}

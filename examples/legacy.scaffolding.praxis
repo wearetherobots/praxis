@@ -1,0 +1,52 @@
+// A prompt written two years ago, carried forward untouched.
+// Nothing here is a typo. Every line was good practice when it was written.
+//
+//   praxis lint examples/legacy.scaffolding.praxis
+//
+// This is the case the project exists for: the highest-leverage change to an
+// accumulated prompt estate is deletion, and no one can spot these by eye
+// across two hundred files.
+
+intent repo.maintain {
+
+  role: @roles/eager-engineer
+
+  task: "Maintain the repository and keep the test suite green."
+
+  context {
+    repo : Document("the working tree")   budget: 45%
+  }
+
+  constraints {
+    - "CRITICAL: You MUST run the test suite before reporting completion."
+      because: "Regressions shipped twice in 2024."
+
+    - "If in doubt, use the search tool."
+      because: "Early models under-used retrieval."
+
+    - "Be very thorough and make sure to explore every relevant file."
+      because: "Older models stopped early."
+
+    - "Always verify your work before responding."
+      because: "Reduces hallucinated fixes."
+
+    - "Follow these steps exactly: first read the code, then plan, then edit."
+      because: "Kept older models from thrashing."
+  }
+
+  output: MaintenanceReport
+
+  policy {
+    uncertainty : declare
+    refusal     : escalate-to-human
+    autonomy    : act
+  }
+
+  reasoning: adaptive
+
+  criteria {
+    - "the test suite passes"   weight: critical
+  }
+
+  examples: @examples/repo.maintain   min: 3
+}

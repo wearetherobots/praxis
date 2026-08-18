@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "praxis-prompt"
+version = "0.1.0"
+description = "An opinionated framework for prompt engineering. You cannot ship a prompt you have not specified."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["prompt-engineering", "llm", "compiler", "linter", "framework"]
+dependencies = []
+
+[project.scripts]
+praxis = "praxis.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["praxis"]

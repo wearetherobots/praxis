@@ -1,0 +1,41 @@
+[
+  {
+    "input": "Failing test in module_1.",
+    "output": {
+      "summary": "Fixed module_1.",
+      "changes": [
+        {
+          "path": "src/module_1.py",
+          "reason": "off-by-one in range bound"
+        }
+      ],
+      "tests_pass": true
+    }
+  },
+  {
+    "input": "Failing test in module_2.",
+    "output": {
+      "summary": "Fixed module_2.",
+      "changes": [
+        {
+          "path": "src/module_2.py",
+          "reason": "off-by-one in range bound"
+        }
+      ],
+      "tests_pass": true
+    }
+  },
+  {
+    "input": "Failing test in module_3.",
+    "output": {
+      "summary": "Fixed module_3.",
+      "changes": [
+        {
+          "path": "src/module_3.py",
+          "reason": "off-by-one in range bound"
+        }
+      ],
+      "tests_pass": true
+    }
+  }
+]

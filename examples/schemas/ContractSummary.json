@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "required": ["overview", "risks", "recommended_action"],
+  "properties": {
+    "overview": {
+      "type": "string"
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["clause_id", "risk_level", "quote"],
+        "properties": {
+          "clause_id": { "type": "string" },
+          "risk_level": {
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+          },
+          "quote": { "type": "string" }
+        }
+      }
+    },
+    "recommended_action": { "type": "string" }
+  }
+}

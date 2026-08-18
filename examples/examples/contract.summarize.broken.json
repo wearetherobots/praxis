@@ -1,0 +1,32 @@
+[
+  {
+    "input": "MSA §7.2 — uncapped indemnity.",
+    "output": {
+      "overview": "Uncapped indemnity against supplier.",
+      "risks": [
+        { "clause_id": "7.2", "risk_level": "high", "quote": "without limitation" }
+      ],
+      "recommended_action": "Seek a cap."
+    }
+  },
+  {
+    "input": "SaaS §4.1 — annual price adjustment.",
+    "output": {
+      "overview": "Unilateral annual price adjustment.",
+      "risks": [
+        { "clause_id": "4.1", "risk_level": "medium", "quote": "Fees may be adjusted annually" }
+      ],
+      "recommended_action": "Request a cap."
+    }
+  },
+  {
+    "input": "Services §2.1 — perpetual auto-renewal with no exit.",
+    "output": {
+      "overview": "Auto-renews perpetually with no termination right.",
+      "risks": [
+        { "clause_id": "2.1", "risk_level": "critical", "quote": "shall renew automatically in perpetuity" }
+      ],
+      "recommended_action": "Do not sign."
+    }
+  }
+]

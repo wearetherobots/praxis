@@ -1,0 +1,72 @@
+[
+  {
+    "input": "MSA §7.2 — 'Supplier shall indemnify Customer against any and all claims arising from the Services, without limitation.'",
+    "output": {
+      "overview": "Master services agreement with an uncapped indemnity running against the supplier.",
+      "risks": [
+        {
+          "clause_id": "7.2",
+          "risk_level": "high",
+          "quote": "Supplier shall indemnify Customer against any and all claims arising from the Services, without limitation."
+        }
+      ],
+      "recommended_action": "Ask counsel whether an indemnity cap tied to fees paid is achievable before signature."
+    }
+  },
+  {
+    "input": "SaaS agreement §4.1 — 'Fees may be adjusted annually upon thirty (30) days written notice.'",
+    "output": {
+      "overview": "Subscription agreement permitting unilateral annual price adjustment on short notice.",
+      "risks": [
+        {
+          "clause_id": "4.1",
+          "risk_level": "medium",
+          "quote": "Fees may be adjusted annually upon thirty (30) days written notice."
+        }
+      ],
+      "recommended_action": "Request a cap on annual increases, or a longer notice period aligned to your budget cycle."
+    }
+  },
+  {
+    "input": "NDA §3 — 'Confidentiality obligations survive for three (3) years following termination.'",
+    "output": {
+      "overview": "Mutual non-disclosure agreement with a standard three-year survival period.",
+      "risks": [
+        {
+          "clause_id": "3",
+          "risk_level": "low",
+          "quote": "Confidentiality obligations survive for three (3) years following termination."
+        }
+      ],
+      "recommended_action": "No action required; term is within the common range for this agreement type."
+    }
+  },
+  {
+    "input": "Services agreement §11.4 — 'This Agreement shall be governed by the laws of Delaware, and the parties submit to exclusive jurisdiction therein.'",
+    "output": {
+      "overview": "Services agreement with Delaware governing law and exclusive jurisdiction.",
+      "risks": [
+        {
+          "clause_id": "11.4",
+          "risk_level": "medium",
+          "quote": "the parties submit to exclusive jurisdiction therein"
+        }
+      ],
+      "recommended_action": "Confirm with counsel whether litigating outside your home jurisdiction is acceptable given deal size."
+    }
+  },
+  {
+    "input": "Reseller agreement §9.1 — 'Either party may terminate for convenience upon ninety (90) days notice.'",
+    "output": {
+      "overview": "Reseller agreement terminable for convenience by either party on ninety days notice.",
+      "risks": [
+        {
+          "clause_id": "9.1",
+          "risk_level": "medium",
+          "quote": "Either party may terminate for convenience upon ninety (90) days notice."
+        }
+      ],
+      "recommended_action": "Model the revenue exposure of a ninety-day exit before committing to inventory or headcount."
+    }
+  }
+]
