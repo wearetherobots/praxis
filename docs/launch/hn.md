@@ -49,9 +49,8 @@ State as of 2026-12-15. Checked items were verified that day; the rest are still
       `python -m tests.test_smoke` can be shadowed and fail to import — that's a
       local-env quirk, not a repo bug. Clean CI is unaffected; all 14 tests pass there.)*
 
-- [ ] **Remove or keep PUBLISH.md deliberately.** Still open, and now visible: the
-      repo is public and `PUBLISH.md` is in it. It is a process note in Spanish that
-      says "delete once published". Delete it or keep it knowingly before posting.
+- [x] **PUBLISH.md removed.** It was a process note for the first push that said
+      "delete once published". Removed on 2026-12-15; it stays in git history.
 
 - [ ] **Account hygiene (Reddit).** Post from an account with real history/karma. A
       fresh account dropping a GitHub link is auto-removed in most of these subs.
@@ -176,4 +175,4 @@ Skip low-fit or hostile-to-self-promo venues (r/artificial tends to bikeshed "is
 
 ---
 
-*Still to do before firing: decide on `PUBLISH.md`, and check each sub's current self-promo rules the day you post.*
+*Still to do before firing: check each sub's current self-promo rules the day you post.*
