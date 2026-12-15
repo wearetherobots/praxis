@@ -1,8 +1,6 @@
 # WhatsApp — mensaje reenviable (español de México)
 
-> **Antes de mandar:** reemplaza `<LINK_REPO>` por la URL real del repo una vez
-> que Ed decida el owner y lo haga público (ver `hn.md` → GATE). No mandes el
-> mensaje con un link muerto. El texto está pensado para reenviarse tal cual en
+> El texto está pensado para reenviarse tal cual en
 > chats de devs / gente de IA y prompt engineering.
 
 ---
@@ -23,13 +21,13 @@ Sin dependencias, Python 3.10+. Lema: **no puedes shippear un prompt que no espe
 
 Lo honesto: es un v0.1, un spike. Compila y lintea, y ya. Todavía no corre el prompt contra un modelo, no hace eval ni diff. Y la afirmación central —que la estructura forzada da prompts *medibles* mejores que una persona cuidadosa con la doc en la mano— **todavía no está demostrada**. Es justo lo siguiente que hay que medir. Si empata, lo decimos y ya.
 
-Ese es el punto donde más me sirve su ojo. Denle: <LINK_REPO>
+Ese es el punto donde más me sirve su ojo. Denle: https://github.com/wearetherobots/praxis
 
 ---
 
 ## Variante corta (un solo párrafo)
 
-Saqué un open source: **Praxis**, un framework opinado de prompt engineering. La idea es que el prompt engineering es ingeniería solo de nombre —no hay linter ni compilador—, así que hice uno: declaras la *intención* en un archivo `.praxis` y compila la prosa por modelo (Claude/GPT/Llama), con un linter que se niega a compilar un prompt sin criterios de éxito. Sin dependencias, Python 3.10+. Es v0.1 y honestamente la tesis central aún no está medida. Si les late el ángulo, rómpanlo: <LINK_REPO>
+Saqué un open source: **Praxis**, un framework opinado de prompt engineering. La idea es que el prompt engineering es ingeniería solo de nombre —no hay linter ni compilador—, así que hice uno: declaras la *intención* en un archivo `.praxis` y compila la prosa por modelo (Claude/GPT/Llama), con un linter que se niega a compilar un prompt sin criterios de éxito. Sin dependencias, Python 3.10+. Es v0.1 y honestamente la tesis central aún no está medida. Si les late el ángulo, rómpanlo: https://github.com/wearetherobots/praxis
 
 ---
 
