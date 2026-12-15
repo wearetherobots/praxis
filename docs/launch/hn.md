@@ -3,7 +3,7 @@
 **What we're driving to:** the public GitHub repo, to collect stars, issues, and —
 above all — the one argument that matters: *does enforced structure beat a careful
 human with the docs?* Praxis is a framework, not a hosted thing, so the "try it"
-is `git clone` (or a `pip install` once the package name is settled — see GATE).
+is `git clone` (there is no `pip install` yet — see GATE).
 
 **Hook:** *Prompt engineering is engineering in name only — no linter, no compiler.
 So I built one: you author a typed intent, it compiles the prose per model.*
@@ -12,36 +12,27 @@ So I built one: you author a typed intent, it compiles the prose per model.*
 
 ## 0. GATE — do NOT post until all of these are true
 
-This kit is written; firing it is blocked on decisions and mechanics that are Ed's call.
+State as of 2026-12-15. Checked items were verified that day; the rest are still open.
 
-- [ ] **Repo is public and the owner is decided.** *(Ed decides.)* The manifesto
-      deliberately uses a neutral, project-first voice. Options considered:
-      - `watr-inc` / `wearetherobots` (WATR orgs) — ties it to the company; slightly
-        contradicts the neutral-project voice.
-      - `edbror` (personal) — fine, reads as a personal project.
-      - a **dedicated org** (e.g. `praxis-lang` or similar) — most coherent with the
-        neutral voice, most work to set up.
-      PUBLISH.md flags this same tension. **Pick one before anything else — every
-      link in every post below depends on it.**
+- [x] **Repo is public and the owner is decided.** It lives at
+      `https://github.com/wearetherobots/praxis`, public since 2026-12-13. Every link
+      below points there.
 
-- [ ] **Install command is fixed and actually works.** This is the sharpest trap.
-      - `pyproject.toml` distribution name is **`praxis-prompt`** (verified FREE on
-        PyPI: 404).
-      - The bare name **`praxis` is already TAKEN** on PyPI by an unrelated package.
+- [x] **Install command is fixed and actually works.** The posts use route 1:
+      `git clone https://github.com/wearetherobots/praxis.git && cd praxis`, then
+      `python -m praxis ...`. The README and CONTRIBUTING carry that same line.
+      The trap is unchanged and still matters in comments:
+      - `pyproject.toml` distribution name is **`praxis-prompt`**, which is **not
+        published** (PyPI answers 404).
+      - The bare name **`praxis` is TAKEN** on PyPI by an unrelated package.
       - The import name and CLI are both **`praxis`** (`python -m praxis`, `praxis` script).
-      So: **`pip install praxis` would install the WRONG package.** Do not put that
-      in any post. Two safe options:
-      1. **Don't publish to PyPI yet.** Use the README's `git clone <repo> && cd praxis`
-         + `python -m praxis ...` in every post. Zero ambiguity, no failing install.
-      2. **Publish to PyPI as `praxis-prompt`** (see below), then the line is
-         `pip install praxis-prompt` — but usage is still `python -m praxis` / `praxis`.
-         Flag the name split in the README first, or people will `pip install praxis`
-         and file confused issues.
-      Also update the README quick start: it currently reads literally `git clone <repo>`
-      — replace `<repo>` with the real URL.
+      So **`pip install praxis` installs the WRONG package.** Never put it in a post
+      or a reply.
 
-- [ ] **PyPI publish (optional, only if going route 2).** Steps, summarized from
-      the repo state (there is no automated release workflow yet — it's manual):
+- [ ] **PyPI publish (optional).** Not done. If it happens, the install line becomes
+      `pip install praxis-prompt` while usage stays `python -m praxis` / `praxis`; flag
+      the name split in the README first. There is no automated release workflow, so
+      it is manual:
       1. `python -m pip install --upgrade build twine`
       2. `python -m build`  → produces `dist/praxis_prompt-0.1.0-*.whl` + `.tar.gz`
       3. `python -m twine check dist/*`
@@ -49,18 +40,18 @@ This kit is written; firing it is blocked on decisions and mechanics that are Ed
          then `pip install -i https://test.pypi.org/simple/ praxis-prompt` in a clean venv.
       5. Real upload: `python -m twine upload dist/*` (needs a PyPI account + API token).
       Bump `version` in `pyproject.toml` past `0.1.0` if you want the tag to mean
-      something; the CHANGELOG currently lists 0.1.0 / 0.1.1 / 0.2.0 all as *unreleased*.
+      something; the CHANGELOG still lists 0.1.0 / 0.1.1 / 0.2.0 all as *unreleased*.
 
-- [ ] **CI is green on the public repo.** The workflow (`.github/workflows/ci.yml`)
+- [x] **CI is green on the public repo.** The workflow (`.github/workflows/ci.yml`)
       runs the smoke suite + lint/compile gates across Python 3.10–3.13 on every push
-      and PR. Confirm the first push goes green before posting. *(Local note: on a dev
-      box where some pip package has polluted site-packages with a top-level `tests`
-      module, `python -m tests.test_smoke` can be shadowed and fail to import — that's
-      a local-env quirk, not a repo bug. Clean CI is unaffected; all 14 tests pass there.)*
+      and PR, and the latest run on `main` passed. *(Local note: on a dev box where
+      some pip package has polluted site-packages with a top-level `tests` module,
+      `python -m tests.test_smoke` can be shadowed and fail to import — that's a
+      local-env quirk, not a repo bug. Clean CI is unaffected; all 14 tests pass there.)*
 
-- [ ] **Remove or keep PUBLISH.md deliberately.** It's a process note in Spanish that
-      says "delete once published." Either delete it before the repo goes public or
-      leave it knowingly — but don't let a viewer's first impression be an internal TODO.
+- [ ] **Remove or keep PUBLISH.md deliberately.** Still open, and now visible: the
+      repo is public and `PUBLISH.md` is in it. It is a process note in Spanish that
+      says "delete once published". Delete it or keep it knowingly before posting.
 
 - [ ] **Account hygiene (Reddit).** Post from an account with real history/karma. A
       fresh account dropping a GitHub link is auto-removed in most of these subs.
@@ -95,7 +86,7 @@ Skip low-fit or hostile-to-self-promo venues (r/artificial tends to bikeshed "is
 
 *(Alt titles if that's too long: `Show HN: Praxis – you author a typed intent, it compiles the prompt per model` / `Show HN: Praxis – a compiler for prompts (author intent, not prose)`)*
 
-**URL:** `<LINK_REPO>`
+**URL:** https://github.com/wearetherobots/praxis
 
 **First comment (post immediately, as the author):**
 > Author here. The itch: every lab publishes a 50k-word prompting guide with per-model advice and a migration section, and you're expected to apply all of it by hand, to every prompt, and relearn it each time a model ships. That's not a discipline — it's oral tradition with a URL.
@@ -123,7 +114,7 @@ Skip low-fit or hostile-to-self-promo venues (r/artificial tends to bikeshed "is
 >
 > Straight up: v0.1, zero deps, Python 3.10+. It compiles and lints — no `run`/`eval`/`diff` yet. And the big claim (structure beats a careful human with the docs) is **not proven yet** — that measurement is the next step, and it's in the README as an open question. I'd rather this crowd attack the opinions before I put numbers on them.
 >
-> Repo + the manifesto (written to be argued with): `<LINK_REPO>`
+> Repo + the manifesto (written to be argued with): https://github.com/wearetherobots/praxis
 
 ---
 
@@ -138,7 +129,7 @@ Skip low-fit or hostile-to-self-promo venues (r/artificial tends to bikeshed "is
 >
 > **Why I'm posting it here specifically:** the bet the whole project rests on is that *no lab will ever ship a compiler that optimizes for a competitor's model* — cross-model is the one lane that stays open. But right now only the Claude target is grounded in measured, published guidance; the **Llama/open-model row is marked `unverified`** — assembled from general practice, not measurement. If you have measured evidence that a formatting decision for an open model is wrong, that's the single highest-value contribution to the project.
 >
-> Honest status: v0.1 spike, zero deps, Python 3.10+, compiles + lints only (no `run`/`eval` yet), and the central "structure beats a careful human" claim is not demonstrated. MIT. Repo: `<LINK_REPO>`
+> Honest status: v0.1 spike, zero deps, Python 3.10+, compiles + lints only (no `run`/`eval` yet), and the central "structure beats a careful human" claim is not demonstrated. MIT. Repo: https://github.com/wearetherobots/praxis
 >
 > Two questions for this crowd: (1) which per-model formatting decisions do you already *know* differ for open weights vs the hosted frontier models? (2) is the notation something you'd actually author in, or does it need to build on POML?
 
@@ -153,7 +144,7 @@ Skip low-fit or hostile-to-self-promo venues (r/artificial tends to bikeshed "is
 >
 > It's a layer, not a competitor: POML proved the notation, DSPy proved compilation (but needs a dataset first), BAML typed the boundary, LangSmith/Braintrust/Langfuse own everything downstream. Praxis is the authoring spine above them and can use them as backends.
 >
-> Deliberately honest about maturity: v0.1, zero deps, compiles + lints only, and the central empirical claim — enforced structure beats a careful human with the same docs — is **untested**. The manifesto lists exactly what's unproven. MIT, opinions meant to be argued with. `<LINK_REPO>`
+> Deliberately honest about maturity: v0.1, zero deps, compiles + lints only, and the central empirical claim — enforced structure beats a careful human with the same docs — is **untested**. The manifesto lists exactly what's unproven. MIT, opinions meant to be argued with. https://github.com/wearetherobots/praxis
 
 ---
 
@@ -171,7 +162,7 @@ Skip low-fit or hostile-to-self-promo venues (r/artificial tends to bikeshed "is
 
 **"Why a new DSL instead of building on POML?"** → Genuinely unsettled — the manifesto says we lean toward building on POML and aren't certain. If you have a strong view, that's a real open design question, not a settled one.
 
-**"How do I install it?"** → *(Depends on the GATE decision — use the one that's true at post time.)* Either: "It's `git clone <LINK_REPO> && cd praxis`, then `python -m praxis lint examples/...` — zero dependencies, Python 3.10+." OR, if published: "`pip install praxis-prompt`, then the CLI is `praxis` / `python -m praxis`." **Never** tell anyone to `pip install praxis` — that's a different, unrelated package.
+**"How do I install it?"** → "It's `git clone https://github.com/wearetherobots/praxis.git && cd praxis`, then `python -m praxis lint examples/...` — zero dependencies, Python 3.10+." If `praxis-prompt` gets published later, the answer becomes "`pip install praxis-prompt`, then the CLI is `praxis` / `python -m praxis`." **Never** tell anyone to `pip install praxis` — that's a different, unrelated package.
 
 **Don't:** oversell, call it a product, or argue defensively. "It's an opinionated spike, here's what's proven and what isn't, tell me where it's wrong" wins this audience.
 
@@ -185,4 +176,4 @@ Skip low-fit or hostile-to-self-promo venues (r/artificial tends to bikeshed "is
 
 ---
 
-*Placeholders to fill before firing: `<LINK_REPO>` (owner TBD), the install line (GATE decision), and each sub's current self-promo rules (verify day-of).*
+*Still to do before firing: decide on `PUBLISH.md`, and check each sub's current self-promo rules the day you post.*
