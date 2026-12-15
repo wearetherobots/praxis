@@ -49,7 +49,7 @@ If you think a claim is wrong, open an issue. If you have data, open an issue wi
 No dependencies. Python 3.10+.
 
 ```bash
-git clone <repo> && cd praxis
+git clone https://github.com/wearetherobots/praxis.git && cd praxis
 python -m tests.test_smoke        # or: pytest
 python -m praxis lint examples/contract.summarize.praxis
 ```

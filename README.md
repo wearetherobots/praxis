@@ -19,7 +19,7 @@ Read [the manifesto](MANIFESTO.md) for the argument. This README is the sixty-se
 No dependencies. Python 3.10+.
 
 ```bash
-git clone <repo> && cd praxis
+git clone https://github.com/wearetherobots/praxis.git && cd praxis
 
 # the way people actually write prompts
 python -m praxis lint examples/contract.summarize.broken.praxis
